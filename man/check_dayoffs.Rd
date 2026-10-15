@@ -65,7 +65,7 @@ Alexey Seleznev
 }
 
 \references{
-\href{https://www.isdayoff.ru/}{Official documentation for isDayOff API}
+Official documentation for isDayOff API.
 }
 
 \examples{
