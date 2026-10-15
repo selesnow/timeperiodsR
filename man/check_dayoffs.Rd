@@ -69,6 +69,8 @@ Alexey Seleznev
 }
 
 \examples{
+\donttest{
 ld <- next_n_weeks(n = 2)
 check_dayoffs(date = ld)
+}
 }

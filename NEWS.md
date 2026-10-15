@@ -1,3 +1,14 @@
+# timeperiodsR 0.7.8
+* Безопасная обработка сетевых запросов к API isdayoff согласно политике CRAN (fail gracefully): сетевые вызовы обернуты в `tryCatch()` с ограничением таймаута, `warning()` заменен на информационные сообщения `message()`.
+* Убран интерактивный запрос на установку пакета `httr` при вызове `check_dayoffs()`.
+* Примеры в `check_dayoffs.Rd` обернуты в `\donttest{}`.
+* Демонстрационный пример установки опций в виньетке переведен в режим `eval=FALSE` для предотвращения нежелательных сетевых вызовов при сборке.
+* Покрытие пакета полным набором модульных тестов с помощью `testthat` (3rd edition, 235 тестов).
+* Исправлены ошибки в методах `seq.tpr`, `first_workday`, `last_workday`, `first_weekend`, `last_weekend`, `workdays_length`, `weekends_length` и операторе `%.in%`.
+
+# timeperiodsR 0.7.7
+* Исправил ссылки на бейджи по требованию CRAN.
+
 # timeperiodsR 0.7.6
 * В коде обращения к API ссылки изменены с `https://www.` на `https://isdayoff`.
 

@@ -132,7 +132,7 @@ install.packages("httr")
     * 1 - распознавать, что день предпраздничный  (сокращённый)
     
 Пример установки опций:
-```{r eval=TRUE}
+```{r eval=FALSE}
 options("timeperiodsR.official_day_offs" = TRUE,
         "timeperiodsR.official_day_offs_country" = "ua",
         "timeperiodsR.official_day_offs_pre" = 1)
