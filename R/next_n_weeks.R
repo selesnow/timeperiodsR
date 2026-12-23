@@ -9,8 +9,8 @@ function(x = Sys.Date(),
       x <- as.Date(x)
     }
     
-    start <- floor_date( x, unit = "week", week_start ) + weeks(ifelse( isTRUE(include_current), 0, 1)) 
-    stop  <- ceiling_date( x, unit = "week", week_start ) + days(7 * n) 
+    start <- floor_date( x, unit = "week", week_start = week_start ) + weeks(ifelse( isTRUE(include_current), 0, 1)) 
+    stop  <- ceiling_date( x, unit = "week", week_start = week_start ) + days(7 * n) - days(1) 
     out   <- custom_period(start, stop)
     
     part <- match.arg(part, getOption("timeperiodsR.parts"))

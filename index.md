@@ -123,7 +123,7 @@ li.nm_li {
 </center>
 <Br>
 
-timeperiodsR - Упрощённое создание временных периодов, и извлечение их элементов в R <a href='https:/selesnow.github.io/timeperiodsR'><img src='https://raw.githubusercontent.com/selesnow/timeperiodsR/master/inst/timeperiodsR_logo.png' align="right" height="139" /></a>
+timeperiodsR - Упрощённое создание временных периодов, и извлечение их элементов в R <a href='https://alexey-seleznev.pro/timeperiodsR/'><img src='https://raw.githubusercontent.com/selesnow/timeperiodsR/master/inst/timeperiodsR_logo.png' align="right" height="139" /></a>
 
 # Цель пакета timeperiodsR
 Зачастую при создании скриптов которые в последвии будут запускаться по рассписанию нам необходимо определить период, как правило таким периодом может быть прошлая неделя, прошлый месяц, какое то количество прошлых дней. Пакет `timeperiodsR` предоставляет вам набор функций которые автоматически будут вычислять такой период от какой либо базовой даты.
@@ -230,10 +230,10 @@ length(last2weeks)
 ```
 
 ## Виньетки
-Наиболее подробное описание по работе с пакетом `timeperiodsR` вы можете найти в [виньетке](https://selesnow.github.io/timeperiodsR/inst/doc/tpr_intro.html), `vignette("tpr_intro", package = "timeperiodsR")`
+Наиболее подробное описание по работе с пакетом `timeperiodsR` вы можете найти в [виньетке](https://alexey-seleznev.pro/timeperiodsR/inst/doc/tpr_intro.html), `vignette("tpr_intro", package = "timeperiodsR")`
 
 ### Ссылки
-1. [Полная, официальная документация по работе с пакетом timeperiodsR](https://selesnow.github.io/timeperiodsR/).
+1. [Полная, официальная документация по работе с пакетом timeperiodsR](https://alexey-seleznev.pro/timeperiodsR/).
 2. Баг репорты, предложения по доработке и улучшению функционала timeperiodsR оставлять [тут](https://github.com/selesnow/timeperiodsR/issues). 
 3. [Список релизов](https://github.com/selesnow/timeperiodsR/releases).
 4. [Телеграмм канал R4marketing](https://t.me/R4marketing).
