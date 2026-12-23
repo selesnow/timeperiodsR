@@ -68,24 +68,40 @@ test_that("next_n_weeks works correctly", {
   expect_equal(nnw_incl$start, as.Date("2026-10-12"))
   expect_equal(nnw_incl$end, as.Date("2026-11-01"))
   expect_equal(nnw_incl$length, 21)
-  
-  # Sunday start: 2026-10-14 is Wednesday, week starts 2026-10-11
-  nnw_sun <- next_n_weeks("2026-10-14", n = 2, week_start = 7)
-  expect_equal(nnw_sun$start, as.Date("2026-10-18"))
-  expect_equal(nnw_sun$end, as.Date("2026-10-31"))
-  expect_equal(nnw_sun$length, 14)
-  
-  # Date on week boundary (Monday)
-  nnw_mon <- next_n_weeks("2026-10-12", n = 2)
-  expect_equal(nnw_mon$start, as.Date("2026-10-19"))
-  expect_equal(nnw_mon$end, as.Date("2026-11-01"))
-  expect_equal(nnw_mon$length, 14)
-  
-  # Sunday input with Monday start
-  nnw_sun_input <- next_n_weeks("2026-10-18", n = 2)
-  expect_equal(nnw_sun_input$start, as.Date("2026-10-19"))
-  expect_equal(nnw_sun_input$end, as.Date("2026-11-01"))
-  expect_equal(nnw_sun_input$length, 14)
+
+  # Sunday start (issue #5: week_start passed to ceiling_date)
+  nnw_sun_excl <- next_n_weeks("2026-10-14", n = 2, week_start = 7, include_current = FALSE)
+  expect_equal(nnw_sun_excl$start, as.Date("2026-10-18"))
+  expect_equal(nnw_sun_excl$end, as.Date("2026-10-31"))
+  expect_equal(nnw_sun_excl$length, 14)
+
+  nnw_sun_incl <- next_n_weeks("2026-10-14", n = 2, week_start = 7, include_current = TRUE)
+  expect_equal(nnw_sun_incl$start, as.Date("2026-10-11"))
+  expect_equal(nnw_sun_incl$end, as.Date("2026-10-31"))
+  expect_equal(nnw_sun_incl$length, 21)
+
+  # Custom mid-week start (Wednesday)
+  nnw_wed <- next_n_weeks("2026-10-14", n = 2, week_start = 3, include_current = FALSE)
+  expect_equal(nnw_wed$start, as.Date("2026-10-21"))
+  expect_equal(nnw_wed$end, as.Date("2026-11-03"))
+  expect_equal(nnw_wed$length, 14)
+
+  # Boundary date: last day of Monday-start week (Sunday)
+  nnw_mon_end <- next_n_weeks("2026-10-18", n = 2, week_start = 1, include_current = FALSE)
+  expect_equal(nnw_mon_end$start, as.Date("2026-10-19"))
+  expect_equal(nnw_mon_end$end, as.Date("2026-11-01"))
+  expect_equal(nnw_mon_end$length, 14)
+
+  # Boundary date: first day of week (Monday for week_start = 1, Sunday for week_start = 7)
+  nnw_mon_start <- next_n_weeks("2026-10-12", n = 2, week_start = 1, include_current = FALSE)
+  expect_equal(nnw_mon_start$start, as.Date("2026-10-19"))
+  expect_equal(nnw_mon_start$end, as.Date("2026-11-01"))
+  expect_equal(nnw_mon_start$length, 14)
+
+  nnw_sun_start <- next_n_weeks("2026-10-11", n = 2, week_start = 7, include_current = FALSE)
+  expect_equal(nnw_sun_start$start, as.Date("2026-10-18"))
+  expect_equal(nnw_sun_start$end, as.Date("2026-10-31"))
+  expect_equal(nnw_sun_start$length, 14)
 })
 
 test_that("next_n_months works correctly", {
