@@ -91,3 +91,21 @@ test_that("filtering operators work correctly", {
   p2_only <- seq.Date(as.Date("2026-10-11"), as.Date("2026-10-15"), by = "day")
   expect_equal(p1 %right_out% p2, p2_only)
 })
+
+test_that("replacing start or end updates all components", {
+  expected <- custom_period("2026-10-05", "2026-10-18")
+
+  p <- custom_period("2026-10-05", "2026-10-09")
+  p["end"] <- "2026-10-18"
+  expect_identical(p, expected)
+  p <- custom_period("2026-10-05", "2026-10-09")
+  p[["end"]] <- "2026-10-18"
+  expect_identical(p, expected)
+
+  p <- custom_period("2026-10-12", "2026-10-18")
+  p["start"] <- "2026-10-05"
+  expect_identical(p, expected)
+  p <- custom_period("2026-10-12", "2026-10-18")
+  p[["start"]] <- "2026-10-05"
+  expect_identical(p, expected)
+})

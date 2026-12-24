@@ -77,8 +77,7 @@ end.tpr <- function(x, ...) {
     
     if ( x$start > x$end ) stop("The beginning of a period cannot be later than its end")
     
-    x$sequence <- seq.Date(from = x$start, to = x$end, by = "day")              
-    x$length   <- length( x$sequence )
+    x <- custom_period(x$start, x$end)
     
   }
   
@@ -88,8 +87,7 @@ end.tpr <- function(x, ...) {
     
     if ( x$start > x$end ) stop("The beginning of a period cannot be later than its end")
     
-    x$sequence <- seq.Date(from = x$start, to = x$end, by = "day")              
-    x$length   <- length( x$sequence )
+    x <- custom_period(x$start, x$end)
     
   }
 
@@ -108,8 +106,7 @@ end.tpr <- function(x, ...) {
     
     if ( x$start > x$end ) stop("The beginning of a period cannot be later than its end")
     
-    x$sequence <- seq.Date(from = x$start, to = x$end, by = "day")              
-    x$length   <- length( x$sequence )
+    x <- custom_period(x$start, x$end)
     
   }
   
@@ -119,8 +116,7 @@ end.tpr <- function(x, ...) {
     
     if ( x$start > x$end ) stop("The beginning of a period cannot be later than its end")
     
-    x$sequence <- seq.Date(from = x$start, to = x$end, by = "day")              
-    x$length   <- length( x$sequence )
+    x <- custom_period(x$start, x$end)
     
   }
   
