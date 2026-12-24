@@ -45,7 +45,7 @@ test_that("last_n_quarters works correctly with and without include_current", {
   
   lnq_incl <- last_n_quarters("2026-10-14", n = 2, include_current = TRUE)
   expect_equal(lnq_incl$start, as.Date("2026-04-01"))
-  expect_equal(lnq_incl$end, as.Date("2026-12-30"))
+  expect_equal(lnq_incl$end, as.Date("2026-12-31"))
 })
 
 test_that("last_n_years works correctly with and without include_current", {
@@ -63,4 +63,15 @@ test_that("part argument works for last_n_* functions", {
   expect_equal(last_n_days("2026-10-14", n = 5, part = "length"), 5)
   expect_equal(last_n_weeks("2026-10-14", n = 2, part = "start"), as.Date("2026-09-28"))
   expect_equal(last_n_months("2026-10-14", n = 1, part = "end"), as.Date("2026-09-30"))
+})
+
+test_that("last_n_quarters with include_current ends on the last day of the quarter", {
+  dates <- c("2023-02-15", "2024-02-15", "2024-05-15", "2024-08-15", "2024-11-15")
+  ends  <- as.Date(c("2023-03-31", "2024-03-31", "2024-06-30", "2024-09-30", "2024-12-31"))
+
+  for (i in seq_along(dates)) {
+    p <- last_n_quarters(dates[i], include_current = TRUE)
+    expect_equal(p$end, ends[i])
+    expect_equal(max(p$sequence), ends[i])
+  }
 })
