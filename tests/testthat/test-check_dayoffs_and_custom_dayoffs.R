@@ -46,6 +46,38 @@ test_that("check_dayoffs fails gracefully on network errors without warning or e
   expect_equal(names(res), c("2026-10-14", "2026-10-15"))
 })
 
+test_that("days with unknown status are not official workdays", {
+  old_opt <- options(timeperiodsR.official_day_offs = TRUE)
+  on.exit(options(old_opt), add = TRUE)
+  
+  # Thursday 2026-10-15 to Saturday 2026-10-17 are known, Sunday gives HTTP 404
+  marks <- c("15" = "0", "16" = "0", "17" = "1")
+  old_callback <- httr::set_callback("request", function(req) {
+    mark <- marks[httr::parse_url(req$url)$query$day]
+    structure(
+      list(
+        status_code = if (is.na(mark)) 404L else 200L,
+        headers     = list(`Content-Type` = "text/plain"),
+        content     = charToRaw(mark)
+      ),
+      class = "response"
+    )
+  })
+  on.exit(httr::set_callback("request", old_callback), add = TRUE)
+  
+  expect_message(p <- custom_period("2026-10-15", "2026-10-18"), "status code 404")
+  expect_equal(p$official_day_offs, as.Date("2026-10-17"))
+  expect_equal(p$official_workdays, as.Date(c("2026-10-15", "2026-10-16")))
+  expect_equal(p$official_last_workday, as.Date("2026-10-16"))
+  
+  # no connection
+  httr::set_callback("request", function(req) stop("Simulated connection timeout"))
+  
+  expect_message(p <- custom_period("2026-10-15", "2026-10-18"), "Failed to connect")
+  expect_length(p$official_workdays, 0)
+  expect_equal(p$official_last_workday, as.Date(NA))
+})
+
 test_that("check_dayoffs fails gracefully on HTTP error status without warning", {
   skip_on_cran()
   

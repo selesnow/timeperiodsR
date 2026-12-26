@@ -34,7 +34,7 @@ custom_period <- function( start,
         out$dayoffs_marks     <- check_dayoffs(date = as.character(sequence))
         
         out$official_day_offs <- sequence[ out$dayoffs_marks %in% c("1", "2", "3") ]
-        out$official_workdays <- sequence[ ! out$dayoffs_marks %in% c("1", "2", "3") ]
+        out$official_workdays <- sequence[ out$dayoffs_marks %in% "0" ]
         out$official_first_workday <- if ( length(out$official_workdays) > 0 ) min(out$official_workdays) else as.Date(NA)
         out$official_last_workday  <- if ( length(out$official_workdays) > 0 ) max(out$official_workdays) else as.Date(NA)
         out$custom_day_offs <- sequence[ out$dayoffs_marks == "3" ]
