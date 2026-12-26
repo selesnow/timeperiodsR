@@ -15,6 +15,10 @@ test_that("custom_day_offs options and marks work without internet", {
   expect_equal(cdo, as.Date(c("2026-10-02", "2026-10-05")))
 })
 
+test_that("custom_day_offs is exported", {
+  expect_true("custom_day_offs" %in% getNamespaceExports("timeperiodsR"))
+})
+
 test_that("custom_day_offs integrates into tpr object when option is set", {
   old_cdo <- getOption("timeperiodsR.custom_day_offs")
   on.exit(options("timeperiodsR.custom_day_offs" = old_cdo), add = TRUE)
