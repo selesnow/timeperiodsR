@@ -79,3 +79,9 @@ test_that("part argument works for this_* functions", {
   expect_equal(this_quarter("2026-10-14", part = "start"), as.Date("2026-10-01"))
   expect_equal(this_year("2026-10-14", part = "end"), as.Date("2026-12-31"))
 })
+
+test_that("part returns the number of workdays and weekend days", {
+  expect_equal(this_month("2024-03-15", part = "workdays_length"), 21)
+  expect_equal(this_month("2024-03-15", part = "weekends_length"), 10)
+  expect_equal(custom_period("2024-03-01", "2024-03-07", part = "workdays_length"), 5)
+})

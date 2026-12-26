@@ -65,6 +65,8 @@ timeperiodsRWelcomeMessage <- function(){
                                                                      "first_weekend",
                                                                      "last_weekend", 
                                                                      "length",
+                                                                     "workdays_length",
+                                                                     "weekends_length",
                                                                      "dayoffs_marks", 
                                                                      "official_day_offs",
                                                                      "official_workdays", 
